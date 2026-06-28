@@ -1,0 +1,15 @@
+# Netlify configuration for the Henderson Associates static site.
+# The site has no build framework; the "build" only assembles a clean dist/
+# (see scripts/netlify-prepare.sh) so internal files are not published.
+
+[build]
+  command = "bash scripts/netlify-prepare.sh"
+  publish = "dist"
+
+[build.environment]
+  # Pin a modern Node in case any future tooling needs it.
+  NODE_VERSION = "22"
+
+# Redirects/rewrites and response headers are defined in the published files
+# dist/_redirects and dist/_headers (copied by the prepare script), so they
+# stay co-located with the site and are easy to edit. No duplication here.

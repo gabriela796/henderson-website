@@ -1,0 +1,174 @@
+# Disavow file for hendersonassociates.ca
+# Generated 2026-05-07 from Ahrefs referring-domain export
+# Google Search Console -> Disavow links tool: https://search.google.com/search-console/disavow-links
+# Format: one entry per line, "domain:" prefix disavows the whole domain
+# Comments start with #
+
+# ------------------------------------------------------------
+# 1. PBN / link-selling networks (clearly artificial backlinks)
+# ------------------------------------------------------------
+domain:buybacklinks.agency
+domain:itxoft-proven-seo-strategies.site
+domain:itxoft-organic-seo-growth.site
+domain:itxoft-affordable-seo-solutions.site
+domain:itxoft-cost-effective-seo-services.site
+domain:itxoft-trusted-seo-solutions.site
+domain:itxoft-seo-for-higher-rankings.site
+domain:itxoft-seo-for-modern-business.site
+domain:itxoft-results-focused-seo.site
+domain:itxoft-professional-seo-services.site
+domain:itxoft-reliable-seo-services.site
+domain:fiverr-quality-seo-at-affordable-rates.site
+domain:fiverr-seo-for-small-businesses.site
+domain:fiverr-seo-for-business-growth.site
+domain:fiverr-cost-effective-seo.site
+domain:fiverr-affordable-seo-services.site
+domain:rankyour.website
+domain:rank-top.click
+domain:rank-optimizer.website
+domain:rank-now.website
+domain:grow-fast.website
+domain:grow-your.site
+domain:grow-your.website
+domain:boost-instant.website
+domain:optimize-instant.website
+domain:seo-backlink.agency
+domain:seoagency.sale
+domain:rankongoogle.agency
+domain:nexusnext.agency
+domain:nettools.guru
+domain:getwebsiteworth.com
+domain:seoprobox.xyz
+domain:primeseo.xyz
+domain:byteshort.xyz
+domain:atomizelink.icu
+domain:screenshots.wiki
+domain:analyticshaven.top
+domain:blogsphere.top
+domain:dailymusings.top
+domain:metamagic.top
+domain:creativeposts.top
+domain:optimizeflow.top
+domain:bye.fyi
+domain:jake.eu
+domain:quero.party
+domain:sport-life.club
+domain:ready.pro
+domain:bounceme.net
+domain:pagesearch.net
+domain:blueinblue.com
+domain:bmwyng.com
+domain:sitescooponline.com
+domain:dsnylu.com
+domain:qhtycw.com
+domain:kgzxkf.com
+domain:hzdlpq.com
+domain:obmain.com
+domain:alljobs.info
+domain:sideenhancer.online
+
+# ------------------------------------------------------------
+# 2. *.shop / *.online / *.store / *.space "rank" + "seo" spam
+# ------------------------------------------------------------
+domain:ranklinkerpro.shop
+domain:zoldexlinks.shop
+domain:backlinker.shop
+domain:seo-high-ranking.shop
+domain:seoexpress.website
+domain:seoexpress.space
+domain:seoexpress.online
+domain:seoexpress.site
+domain:seoexpress.store
+domain:seoexpress.shop
+domain:highseoranking.shop
+domain:theseohighranking.shop
+domain:therankinghighseo.shop
+domain:theguestpost.shop
+domain:thetoprankingseo.shop
+domain:thebacklinks.shop
+domain:seohighranking.shop
+domain:therankingseohigh.shop
+domain:therankboostseo.shop
+domain:thehighseo.shop
+domain:rankingseohigh.shop
+domain:thehighrankseo.shop
+domain:theseorankinghigh.shop
+domain:theseomasterhigh.shop
+domain:highseo.shop
+domain:mysky-shop.shop
+domain:simplywebshop.shop
+domain:shopbetreiber-blog.shop
+domain:kmoshops.shop
+domain:rent-a-shop.shop
+domain:123webshop.shop
+domain:activeshop.shop
+domain:shop-inframe.shop
+domain:ranktitan.shop
+domain:rankproven.shop
+domain:ranklegacy.shop
+domain:rankdominant.shop
+domain:rankpilot.shop
+domain:linkseopro.shop
+domain:premiumseolinks.shop
+domain:pbnseolinks.shop
+domain:seogeko.shop
+domain:quantumwares.shop
+domain:digitalgearshop.shop
+domain:technomarkethq.shop
+domain:rglinks.org
+domain:leonlinks.org
+
+# ------------------------------------------------------------
+# 3. Henderson-named typosquatting / impersonation domains
+# (Suspicious: 30+ domains with "henderson" in name, all DR=0,
+# all created Nov 2025–Apr 2026, no real traffic.)
+# ------------------------------------------------------------
+domain:hendersonassoc.com
+domain:hendersonassociatesandconsulting.com
+domain:hendersonassociatesandconsulting.org
+domain:hendersonassociatesandconsultingca.com
+domain:hendersonconsultingassociates.com
+domain:hendersonconsultingassociates.org
+domain:hendersonassociatesandconsultant.com
+domain:hendersonassociates.org
+domain:hendersonconsultingservices.com
+domain:hqhendersonconsulting-associates.com
+domain:hqhendersongroupconsulting-associates.com
+domain:onlinehendersonca-consultingandassociates.com
+domain:teamhendersongroupconsulting-associates.com
+domain:scalehendersonca-consultingandassociates.com
+domain:hqhendersongroupassociates-ca.com
+domain:hqhendersonassociates.com
+domain:hendersongroupconsulting-associates.com
+domain:hendersongroupassociates-ca.com
+domain:hendersongroupassociates.com
+domain:hendersongroupconsultingandassociates.com
+domain:hendersonconsultingandassociates.com
+domain:hendersonconsultingandassociates.org
+domain:hendersonconsultantandassociates.com
+domain:hendersonassociatesco.com
+domain:hendersonassociatesgroup.com
+domain:hendersonassociates-group.com
+domain:hendersonassocgroup.com
+domain:hendersonconsultinginc.com
+domain:hendersonconsultinginc.org
+domain:hendersonconsultingpartners.com
+domain:hendersonassociatesandadvisors.com
+domain:hendersongrantassociates.com
+domain:hendersongrantsandconsulting.com
+domain:hendersonadvisorygroup.com
+domain:hendersonassociatespartners.com
+domain:hendersonassociatesinc.com
+
+# ------------------------------------------------------------
+# Domains intentionally NOT disavowed — possibly legitimate
+# (Review manually before adding):
+# - vymaps.com               (DR68, business map directory since 2022)
+# - canadianaccountantsearch.com (DR57, accounting directory since 2017)
+# - find-open.ca             (DR40, real local listings, has traffic)
+# - allbiz.ca                (DR35, real Canadian directory since 2021)
+# - cortera.com              (DR54, real B2B credit rating site, has traffic)
+# - placesmap.net / .ca / canadaplacesmap.com (older biz directories — review)
+# - businessabc.ca / franchise-business.net   (low-DR but possibly real directories)
+# - tonghopdeal.net          (Vietnamese deal aggregator — review)
+# ------------------------------------------------------------

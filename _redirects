@@ -1,0 +1,115 @@
+/sred-resources /blogs.html 200
+/sred-resources/ /blogs.html 200
+
+/funding /government-grants-and-funding-programs.html 301
+/funding/ /government-grants-and-funding-programs.html 301
+/funding-assessment /funding-assessment.html 301
+/funding-assessment/ /funding-assessment.html 301
+/industries /sector-specific-expertise.html 301
+/industries/ /sector-specific-expertise.html 301
+/contact /#contact 301
+/contact/ /#contact 301
+
+/sred-resources/sred-guide/ /blogs/sred-guide/index.html 200
+/sred-resources/eligibility/ /blogs/eligibility/index.html 200
+/sred-resources/claim-process/ /blogs/claim-process/index.html 200
+/sred-resources/financial-roi/ /blogs/financial-roi/index.html 200
+/sred-resources/industry-guides/ /blogs/industry-guides/index.html 200
+/sred-resources/hiring-consultant-guide/ /blogs/hiring-consultant-guide/index.html 200
+
+# Articles merged / cannibalization fixes (2026-05-07)
+/sred-resources/scientific-research-and-experimental-development-tax-credits /sred-resources/what-is-sred-tax-credit-canada 301
+/sred-resources/how-much-can-you-get-from-sred-in-canada /sred-resources/how-much-sred-refund-canada 301
+/sred-resources/how-much-sred-refund /sred-resources/how-much-sred-refund-canada 301
+/sred-resources/sred-for-startups /sred-resources/sred-for-startups-canada 301
+/sred-resources/sred-mistakes /sred-resources/sred-mistakes-to-avoid 301
+/sred-resources/sred-examples-canada /sred-resources/sred-eligible-project-examples 301
+/sred-resources/hire-sred-consultant-canada /sred-resources/hire-sred-consultant 301
+
+# Bare /sred catches GSC traffic (1,901 imp/3mo) → main SR&ED guide
+/sred /sred-resources/what-is-sred-tax-credit-canada 301
+/sred/ /sred-resources/what-is-sred-tax-credit-canada 301
+
+/irap-funding /sred-resources/irap-funding-canada 301
+/irap-funding/ /sred-resources/irap-funding-canada 301
+/irap-funding-canada /sred-resources/irap-funding-canada 301
+/irap-funding-canada.html /sred-resources/irap-funding-canada 301
+/nrc-irap /sred-resources/irap-funding-canada 301
+/nrc-irap/ /sred-resources/irap-funding-canada 301
+
+/sred-resources/:slug /blogs/:slug.html 200
+
+/blogs /sred-resources 301
+/blogs/ /sred-resources 301
+/blogs/:slug /sred-resources/:slug 301
+
+# Legacy root-level article redirects
+/hire-sred-consultant /sred-resources/hire-sred-consultant 301
+/hire-sred-consultant.html /sred-resources/hire-sred-consultant 301
+/how-much-can-you-get-from-sred-in-canada /sred-resources/how-much-sred-refund-canada 301
+/how-much-can-you-get-from-sred-in-canada.html /sred-resources/how-much-sred-refund-canada 301
+/how-much-sred-refund /sred-resources/how-much-sred-refund-canada 301
+/how-much-sred-refund.html /sred-resources/how-much-sred-refund-canada 301
+/sred-case-studies /sred-resources/sred-case-studies 301
+/sred-case-studies.html /sred-resources/sred-case-studies 301
+/sred-examples-canada /sred-resources/sred-eligible-project-examples 301
+/sred-examples-canada.html /sred-resources/sred-eligible-project-examples 301
+/sred-mistakes /sred-resources/sred-mistakes-to-avoid 301
+/sred-mistakes.html /sred-resources/sred-mistakes-to-avoid 301
+/what-is-sred-tax-credit-canada /sred-resources/what-is-sred-tax-credit-canada 301
+/what-is-sred-tax-credit-canada.html /sred-resources/what-is-sred-tax-credit-canada 301
+/scientific-research-and-experimental-development-tax-credits /sred-resources/what-is-sred-tax-credit-canada 301
+/scientific-research-and-experimental-development-tax-credits.html /sred-resources/what-is-sred-tax-credit-canada 301
+/does-my-business-qualify-sred /sred-resources/does-my-business-qualify-sred 301
+/does-my-business-qualify-sred.html /sred-resources/does-my-business-qualify-sred 301
+/sred-eligible-project-examples /sred-resources/sred-eligible-project-examples 301
+/sred-eligible-project-examples.html /sred-resources/sred-eligible-project-examples 301
+/what-counts-as-rd-sred /sred-resources/what-counts-as-rd-sred 301
+/what-counts-as-rd-sred.html /sred-resources/what-counts-as-rd-sred 301
+/sred-software-companies-canada /sred-resources/sred-software-companies-canada 301
+/sred-software-companies-canada.html /sred-resources/sred-software-companies-canada 301
+/industries-that-qualify-sred /sred-resources/industries-that-qualify-sred 301
+/industries-that-qualify-sred.html /sred-resources/industries-that-qualify-sred 301
+/sred-claim-process-canada /sred-resources/sred-claim-process-canada 301
+/sred-claim-process-canada.html /sred-resources/sred-claim-process-canada 301
+/sred-documentation-requirements /sred-resources/sred-documentation-requirements 301
+/sred-documentation-requirements.html /sred-resources/sred-documentation-requirements 301
+/sred-claim-deadline /sred-resources/sred-claim-deadline 301
+/sred-claim-deadline.html /sred-resources/sred-claim-deadline 301
+/sred-refund-timeline /sred-resources/sred-refund-timeline 301
+/sred-refund-timeline.html /sred-resources/sred-refund-timeline 301
+/sred-tax-credit-advisory-in-canada-how-to-maximize-your-2026-claim /sred-resources/sred-tax-credit-advisory-in-canada-how-to-maximize-your-2026-claim 301
+/sred-tax-credit-advisory-in-canada-how-to-maximize-your-2026-claim.html /sred-resources/sred-tax-credit-advisory-in-canada-how-to-maximize-your-2026-claim 301
+/sred-audit-guide-canada /sred-resources/sred-audit-guide-canada 301
+/sred-audit-guide-canada.html /sred-resources/sred-audit-guide-canada 301
+/sred-mistakes-to-avoid /sred-resources/sred-mistakes-to-avoid 301
+/sred-mistakes-to-avoid.html /sred-resources/sred-mistakes-to-avoid 301
+/how-much-sred-refund-canada /sred-resources/how-much-sred-refund-canada 301
+/how-much-sred-refund-canada.html /sred-resources/how-much-sred-refund-canada 301
+/sred-vs-government-grants-canada /sred-resources/sred-vs-government-grants-canada 301
+/sred-vs-government-grants-canada.html /sred-resources/sred-vs-government-grants-canada 301
+/combine-sred-and-grants /sred-resources/combine-sred-and-grants 301
+/combine-sred-and-grants.html /sred-resources/combine-sred-and-grants 301
+/sred-for-startups /sred-resources/sred-for-startups-canada 301
+/sred-for-startups.html /sred-resources/sred-for-startups-canada 301
+/sred-for-startups-canada /sred-resources/sred-for-startups-canada 301
+/sred-for-startups-canada.html /sred-resources/sred-for-startups-canada 301
+/best-sred-consultant-canada /sred-resources/best-sred-consultant-canada 301
+/best-sred-consultant-canada.html /sred-resources/best-sred-consultant-canada 301
+/sred-consultant-cost-canada /sred-resources/sred-consultant-cost-canada 301
+/sred-consultant-cost-canada.html /sred-resources/sred-consultant-cost-canada 301
+/sred-success-rate-consultant-vs-diy /sred-resources/sred-success-rate-consultant-vs-diy 301
+/sred-success-rate-consultant-vs-diy.html /sred-resources/sred-success-rate-consultant-vs-diy 301
+/hire-sred-consultant-canada /sred-resources/hire-sred-consultant 301
+/hire-sred-consultant-canada.html /sred-resources/hire-sred-consultant 301
+/build-integrate-and-modernize-the-systems-your-business-depends-on /sred-resources/build-integrate-and-modernize-the-systems-your-business-depends-on 301
+/build-integrate-and-modernize-the-systems-your-business-depends-on.html /sred-resources/build-integrate-and-modernize-the-systems-your-business-depends-on 301
+/launch-scale-and-optimize-your-international-online-business /sred-resources/launch-scale-and-optimize-your-international-online-business 301
+/launch-scale-and-optimize-your-international-online-business.html /sred-resources/launch-scale-and-optimize-your-international-online-business 301
+
+/sred-software-companies-canada /sred-resources/sred-software-companies-canada 301
+/ecommerce-consulting /services 301
+/careers /about-us 301
+/career /about-us 301
+/canadian-government-funding-programs-guide /sred-resources/canadian-government-funding-programs-guide 301
+/canadian-government-funding-programs-guide.html /sred-resources/canadian-government-funding-programs-guide 301

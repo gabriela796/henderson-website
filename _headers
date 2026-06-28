@@ -1,0 +1,34 @@
+# Netlify response headers — security + caching (SEO/CWV)
+# Docs: https://docs.netlify.com/routing/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-DNS-Prefetch-Control: on
+
+# Long-lived immutable static assets
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/headshots/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/client logos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+# HTML should revalidate so content/SEO fixes go live promptly
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# NOTE: a Content-Security-Policy is intentionally omitted for now.
+# The site currently loads Tailwind, Font Awesome, Google Fonts and GTM
+# from external CDNs; a strict CSP would break them. Add CSP after the
+# CDN -> self-host migration (audit P2) so it can be locked down safely.

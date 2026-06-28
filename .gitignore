@@ -1,0 +1,15 @@
+# Local Netlify folder
+.netlify
+
+# Local editor/agent config
+.claude/
+
+# Build output (assembled by scripts/netlify-prepare.sh)
+dist/
+node_modules/
+
+# Confidential audit reports — keep local, do NOT publish to a public repo
+*.docx
+*.pdf
+site-audit-report.md
+Henderson-SEO-Audit-*.md
