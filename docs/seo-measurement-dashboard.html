@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Henderson Associates — SEO Measurement & Growth Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --navy-950:#0a1929; --navy-900:#102a43; --navy-800:#243b53; --navy-700:#334e68;
+    --navy-500:#627d98; --navy-300:#9fb3c8; --navy-100:#d9e2ec;
+    --accent:#5cc8ff; --accent-2:#7ee0c0; --gold:#e6c06a;
+    --serif:'Libre Baskerville',Georgia,serif; --sans:'Source Sans Pro',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);background:var(--navy-950);color:var(--navy-100);overflow:hidden}
+  #app{height:100vh;display:flex;flex-direction:column}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;
+    border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,var(--navy-900),var(--navy-950))}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;letter-spacing:.5px}
+  .brand .mark{font-size:22px;color:#fff}
+  .brand .sub{font-family:var(--sans);font-weight:400;font-size:12px;color:var(--navy-300);letter-spacing:2px;text-transform:uppercase}
+  .counter{font-size:13px;color:var(--navy-300);font-variant-numeric:tabular-nums}
+  .progress{position:absolute;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease;z-index:10}
+
+  /* deck */
+  .deck{flex:1;position:relative;overflow:hidden}
+  .track{display:flex;height:100%;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+  .slide{min-width:100%;height:100%;padding:46px 7vw;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
+  h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,58px);line-height:1.07;color:#fff;margin-bottom:18px}
+  h2{font-family:var(--serif);font-size:clamp(24px,3vw,40px);color:#fff;margin-bottom:8px}
+  .lead{font-size:clamp(15px,1.5vw,20px);color:var(--navy-300);max-width:760px;line-height:1.6}
+  .accent-line{width:64px;height:2px;background:var(--gold);margin:18px 0 26px}
+
+  /* cover */
+  .cover{background:radial-gradient(1200px 600px at 80% -10%,rgba(92,200,255,.16),transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,rgba(126,224,192,.12),transparent 55%)}
+  .cover .meta{margin-top:30px;display:flex;gap:34px;flex-wrap:wrap;color:var(--navy-300);font-size:14px}
+  .cover .meta b{color:#fff;font-weight:600}
+
+  /* stat row */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  .stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px}
+  .stat .n{font-family:var(--serif);font-size:30px;color:#fff}
+  .stat .l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy-300);margin-top:6px}
+
+  /* layer grid */
+  .grid{display:grid;gap:16px;margin-top:8px}
+  .layers{grid-template-columns:repeat(3,1fr)}
+  .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px 18px 16px;
+    position:relative;transition:.25s;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.06)}
+  .card .num{font-family:var(--serif);font-size:13px;color:var(--navy-950);background:var(--accent);width:26px;height:26px;
+    border-radius:7px;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+  .card h3{font-size:16px;color:#fff;margin-bottom:6px;font-weight:600}
+  .card p{font-size:13px;color:var(--navy-300);line-height:1.5}
+  .card .tools{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--navy-100);
+    padding:3px 9px;border-radius:20px}
+
+  /* tools list */
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .tool{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;padding:16px}
+  .tool .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);
+    font-weight:700;color:var(--navy-950);flex:none;font-size:15px}
+  .tool h3{font-size:15px;color:#fff}
+  .tool .role{font-size:13px;color:var(--navy-300);margin-top:3px;line-height:1.45}
+  .tool .cost{font-size:11px;margin-top:6px;color:var(--accent-2);letter-spacing:.5px;text-transform:uppercase}
+
+  /* cadence timeline */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px}
+  .tl{position:relative;padding:0 16px}
+  .tl .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(92,200,255,.2)}
+  .tl::before{content:'';position:absolute;top:6px;left:0;right:0;height:2px;background:rgba(255,255,255,.12)}
+  .tl .when{font-family:var(--serif);color:#fff;font-size:18px;margin:16px 0 8px}
+  .tl ul{list-style:none}
+  .tl li{font-size:13px;color:var(--navy-300);padding:4px 0 4px 16px;position:relative;line-height:1.4}
+  .tl li::before{content:'›';position:absolute;left:0;color:var(--accent)}
+
+  /* kpi table */
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px}
+  .kpi .m{font-size:13px;color:var(--navy-300);text-transform:uppercase;letter-spacing:1px}
+  .kpi .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+  .kpi .base{font-size:14px;color:var(--navy-500)}
+  .kpi .tgt{font-family:var(--serif);font-size:26px;color:var(--accent-2)}
+  .kpi .arrow{color:var(--navy-500);font-size:18px}
+
+  /* roadmap */
+  .phases{grid-template-columns:repeat(3,1fr)}
+  .phase{background:linear-gradient(180deg,rgba(92,200,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px}
+  .phase .ph{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  .phase h3{font-family:var(--serif);color:#fff;font-size:20px;margin:6px 0 12px}
+  .phase ul{list-style:none}
+  .phase li{font-size:13px;color:var(--navy-300);padding:5px 0 5px 18px;position:relative;line-height:1.45}
+  .phase li::before{content:'✓';position:absolute;left:0;color:var(--accent-2)}
+
+  /* next steps */
+  .checklist{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:880px}
+  .step{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;padding:14px 16px;font-size:14px;color:var(--navy-100)}
+  .step .b{width:26px;height:26px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;
+    place-items:center;font-size:13px;flex:none}
+
+  /* nav */
+  .nav{position:absolute;bottom:22px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;z-index:5}
+  .arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);
+    color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .arrow:hover{background:var(--accent);color:var(--navy-950);border-color:var(--accent)}
+  .arrow:disabled{opacity:.25;cursor:not-allowed}
+  .dots{display:flex;gap:9px}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s}
+  .dot.on{background:var(--accent);transform:scale(1.3)}
+  .hint{position:absolute;bottom:26px;right:28px;font-size:12px;color:var(--navy-500)}
+  @media(max-width:880px){.layers,.tools-grid,.kpis,.phases,.checklist,.stats{grid-template-columns:1fr 1fr}
+    .timeline{grid-template-columns:1fr 1fr;gap:18px}.slide{padding:30px 24px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="progress" :style="{width: ((index+1)/slides.length*100)+'%'}"></div>
+  <div class="topbar">
+    <div class="brand"><span class="mark">HC&amp;A</span><span class="sub">Henderson Associates</span></div>
+    <div class="counter">{{ String(index+1).padStart(2,'0') }} / {{ String(slides.length).padStart(2,'0') }} &nbsp;·&nbsp; {{ slides[index] }}</div>
+  </div>
+
+  <div class="deck">
+    <div class="track" :style="{transform:'translateX(-'+(index*100)+'%)'}">
+
+      <!-- 1 Cover -->
+      <section class="slide cover">
+        <div class="eyebrow">SEO Measurement &amp; Growth Plan · June 2026</div>
+        <h1>Turning the site into a<br/>measurable organic-lead engine</h1>
+        <div class="accent-line"></div>
+        <p class="lead">A six-layer measurement topology for <b style="color:#fff">hendersonassociates.ca</b> — from indexing and Core Web Vitals to keyword rankings and consultation conversions, on Netlify.</p>
+        <div class="meta"><span><b>Site</b> &nbsp;hendersonassociates.ca</span><span><b>Focus</b> &nbsp;SR&amp;ED &amp; government funding advisory</span><span><b>Pages</b> &nbsp;40 (incl. 26 articles)</span></div>
+      </section>
+
+      <!-- 2 Objective -->
+      <section class="slide">
+        <div class="eyebrow">The Objective</div>
+        <h2>Measure what drives qualified leads</h2>
+        <p class="lead">SEO only matters if it produces consultations. We instrument the whole funnel so every change is measurable against revenue, not vanity metrics.</p>
+        <div class="grid stats">
+          <div class="stat"><div class="n">40/40</div><div class="l">Pages indexed</div></div>
+          <div class="stat"><div class="n">Top 10</div><div class="l">SR&amp;ED keywords</div></div>
+          <div class="stat"><div class="n">≥90</div><div class="l">Lighthouse SEO</div></div>
+          <div class="stat"><div class="n">↑ Leads</div><div class="l">Organic consults</div></div>
+        </div>
+      </section>
+
+      <!-- 3 Topology -->
+      <section class="slide">
+        <div class="eyebrow">The Measurement Topology</div>
+        <h2>Six layers, one funnel</h2>
+        <div class="grid layers">
+          <div class="card" v-for="l in layers" :key="l.n">
+            <div class="num">{{l.n}}</div>
+            <h3>{{l.title}}</h3>
+            <p>{{l.measures}}</p>
+            <div class="tools"><span class="tag" v-for="t in l.tools" :key="t">{{t}}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Tool stack -->
+      <section class="slide">
+        <div class="eyebrow">The Tool Stack</div>
+        <h2>Right tool for each layer</h2>
+        <div class="grid tools-grid">
+          <div class="tool" v-for="t in tools" :key="t.name">
+            <div class="ic" :style="{background:t.c}">{{t.k}}</div>
+            <div><h3>{{t.name}}</h3><div class="role">{{t.role}}</div><div class="cost">{{t.cost}}</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Cadence -->
+      <section class="slide">
+        <div class="eyebrow">Operating Cadence</div>
+        <h2>From every deploy to every quarter</h2>
+        <div class="timeline">
+          <div class="tl" v-for="c in cadence" :key="c.when">
+            <div class="dot"></div><div class="when">{{c.when}}</div>
+            <ul><li v-for="a in c.actions" :key="a">{{a}}</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 KPIs -->
+      <section class="slide">
+        <div class="eyebrow">KPIs &amp; Targets</div>
+        <h2>Baseline → 90-day target</h2>
+        <div class="grid kpis">
+          <div class="kpi" v-for="k in kpis" :key="k.m">
+            <div class="m">{{k.m}}</div>
+            <div class="row"><span class="base">{{k.base}}</span><span class="arrow">→</span><span class="tgt">{{k.tgt}}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Roadmap -->
+      <section class="slide">
+        <div class="eyebrow">90-Day Roadmap</div>
+        <h2>Instrument → optimize → grow</h2>
+        <div class="grid phases">
+          <div class="phase" v-for="p in roadmap" :key="p.ph">
+            <div class="ph">{{p.ph}}</div><h3>{{p.title}}</h3>
+            <ul><li v-for="i in p.items" :key="i">{{i}}</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Next -->
+      <section class="slide cover">
+        <div class="eyebrow">Next Steps</div>
+        <h2>What we kick off this week</h2>
+        <div class="accent-line"></div>
+        <div class="checklist">
+          <div class="step" v-for="(s,i) in nextSteps" :key="s"><span class="b">{{i+1}}</span><span>{{s}}</span></div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="nav">
+      <button class="arrow" @click="prev" :disabled="index===0">‹</button>
+      <div class="dots"><span class="dot" v-for="(s,i) in slides" :key="i" :class="{on:i===index}" @click="go(i)"></span></div>
+      <button class="arrow" @click="next" :disabled="index===slides.length-1">›</button>
+    </div>
+    <div class="hint">← → arrows to navigate</div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script>
+const { createApp } = Vue;
+createApp({
+  data(){return{
+    index:0,
+    slides:['Cover','Objective','Topology','Tool Stack','Cadence','KPIs','Roadmap','Next Steps'],
+    layers:[
+      {n:1,title:'Indexing & Crawl',measures:'Are all 40 URLs discovered & indexed? Crawl errors, sitemap & robots health.',tools:['Search Console','sitemap.xml','robots.txt']},
+      {n:2,title:'Technical & Speed',measures:'Core Web Vitals (LCP / CLS / INP), render-blocking, mobile-friendliness.',tools:['Lighthouse','PageSpeed','GTmetrix']},
+      {n:3,title:'On-Page',measures:'Titles, meta, headings, canonicals, duplicate content, broken links.',tools:['Screaming Frog','repo SEO tests']},
+      {n:4,title:'Authority / Off-Page',measures:'Backlinks, referring domains, Domain Rating vs competitors.',tools:['Ahrefs','SEMrush','Moz']},
+      {n:5,title:'Rankings & Keywords',measures:'Position, impressions & CTR for SR&ED terms; competitor gap.',tools:['Search Console','Ahrefs/SEMrush']},
+      {n:6,title:'Conversion',measures:'Organic sessions → consultation requests & form/lead events.',tools:['GA4','GTM-NCLB958D']},
+    ],
+    tools:[
+      {k:'GSC',c:'#5cc8ff',name:'Google Search Console',role:'Indexing, sitemap status, query/CTR/position data. The source of truth for organic.',cost:'Free'},
+      {k:'LH',c:'#7ee0c0',name:'Lighthouse + PageSpeed',role:'SEO/perf/a11y scores & Core Web Vitals. Runs locally + per Netlify deploy.',cost:'Free'},
+      {k:'GT',c:'#e6c06a',name:'GTmetrix',role:'Waterfall & speed diagnostics that surface SEO-impacting load issues.',cost:'Free / Paid'},
+      {k:'SF',c:'#9fb3c8',name:'Screaming Frog',role:'Full-site crawl: titles, meta, headings, broken links, duplicates.',cost:'Free <500 URLs'},
+      {k:'AH',c:'#ff8a8a',name:'Ahrefs / SEMrush / Moz',role:'Backlinks, rank tracking, keyword & competitor gap analysis.',cost:'Paid'},
+      {k:'GA',c:'#b794f6',name:'GA4 (analytics)',role:'Ties organic traffic to consultation leads — the business outcome.',cost:'Free'},
+    ],
+    cadence:[
+      {when:'Per Deploy',actions:['Netlify Lighthouse plugin','Repo SEO tests in CI','Canonical / redirect checks']},
+      {when:'Weekly',actions:['Search Console review','Rank tracking','New / lost keywords']},
+      {when:'Monthly',actions:['Screaming Frog crawl','Backlink review','Content gap analysis']},
+      {when:'Quarterly',actions:['Competitor audit','Strategy reset','KPI vs target review']},
+    ],
+    kpis:[
+      {m:'Pages indexed',base:'TBD',tgt:'40/40'},
+      {m:'Lighthouse SEO',base:'~?',tgt:'≥ 90'},
+      {m:'CWV pass rate',base:'TBD',tgt:'100%'},
+      {m:'Top-10 keywords',base:'baseline',tgt:'+15'},
+      {m:'Referring domains',base:'baseline',tgt:'+20%'},
+      {m:'Organic leads / mo',base:'baseline',tgt:'+30%'},
+    ],
+    roadmap:[
+      {ph:'Phase 1 · Weeks 1–2',title:'Instrument',items:['Verify Search Console','Submit sitemap.xml','Lighthouse baseline','GA4 lead events','Connect rank tracker']},
+      {ph:'Phase 2 · Weeks 3–6',title:'Optimize',items:['Fix CWV (CDN → built CSS)','Resolve crawl issues','Internal-link cleanup','Schema enrichments','Title/meta tuning']},
+      {ph:'Phase 3 · Weeks 7–12',title:'Grow',items:['Content gap articles','Backlink outreach','Competitor displacement','Monthly KPI reporting']},
+    ],
+    nextSteps:[
+      'Verify the Netlify site in Google Search Console',
+      'Submit sitemap.xml & confirm 40 URLs',
+      'Capture Lighthouse baseline (local + deploy)',
+      'Wire GA4 consultation-lead events',
+      'Pick rank tracker (Ahrefs / SEMrush)',
+      'Run first Screaming Frog crawl',
+    ],
+  }},
+  methods:{
+    next(){ if(this.index<this.slides.length-1) this.index++ },
+    prev(){ if(this.index>0) this.index-- },
+    go(i){ this.index=i },
+    key(e){ if(e.key==='ArrowRight'||e.key===' ')this.next(); if(e.key==='ArrowLeft')this.prev(); }
+  },
+  mounted(){ window.addEventListener('keydown', this.key) }
+}).mount('#app');
+</script>
+</body>
+</html>

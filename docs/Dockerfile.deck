@@ -1,0 +1,7 @@
+# Serves the SEO measurement slide deck as a standalone site.
+# Build context = the docs/ folder.  Build:
+#   docker build -f docs/Dockerfile.deck -t henderson-seo-deck docs
+#   docker run -d --name henderson-seo-deck -p 8091:80 henderson-seo-deck
+FROM nginx:alpine
+COPY seo-measurement-dashboard.html /usr/share/nginx/html/index.html
+EXPOSE 80
